@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever app files (not cook1.md) change.
-const VERSION = 'v1';
+const VERSION = 'v3';
 const CACHE = `linguini-cookbook-${VERSION}`;
 const SHELL = [
   './',

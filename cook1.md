@@ -1,16 +1,16 @@
 # Dump-and-Cook High-Protein, High-Fiber Recipes & Grocery List
 
-Fast, hands-off meals for workout recovery. **No pans, no pots, no oven**: only a rice cooker, an air fryer, or no cooking at all.
+Fast, hands-off meals for workout recovery. **No pans, no pots, no oven**: only a rice cooker, an air fryer, a microwave, or no cooking at all.
 
 - **Recipes 1–3:** tried and liked.
-- **Recipes 4–6:** new, to try.
+- **Recipes 4–5:** new, to try.
 
 Each recipe has the same parts:
 1. **Primary recipe**: the one version to make by default.
 2. **Macro breakdown**: protein, carbs, fat, and fiber for each ingredient.
 3. **Safety notes**: what to do so quick and easy stays safe.
 4. **Fiber boost**: how to add more fiber.
-5. **Change it up**: swaps that work, and swaps you must not use.
+5. **Change it up**: swaps that work (with amounts and how they change the macros), and swaps you must not use.
 
 ---
 
@@ -21,6 +21,7 @@ Each recipe has the same parts:
 - **Leftovers:** Put cooked food in the fridge within **2 hours**. Eat it within **3–4 days**. Do not leave cooked grains or dal on the rice cooker's "Warm" setting for many hours.
 - **Add fiber slowly.** If you eat much more fiber than usual all at once, you can get gas, bloating, or cramps. Add one fiber boost at a time over 1–2 weeks. Drink more water as you add fiber: about 8–10 cups a day.
 - **Dry beans, peas, and lentils:** Pick out any small stones, then rinse. **Never eat raw or undercooked dry beans** (kidney beans and soybeans especially). If you soak and boil your own, follow the next section every time.
+- **Frozen vegetables (broccoli, peas, edamame):** They are not ready to eat from the bag. Always cook them until steaming hot. See "Cooking Frozen Broccoli".
 - **Chia seeds:** Always eat them mixed into something wet (yogurt, porridge, water). Do not eat dry chia by the spoonful, because it swells when it gets wet.
 - **Salt:** Chaat masala, broth, and canned beans all contain salt. Use low-sodium broth, rinse canned beans, and taste before you add more salt.
 - **Allergies:** These recipes use peanuts, sesame (tahini), soy, eggs, dairy, and buckwheat. Skip anything you react to.
@@ -73,6 +74,49 @@ Bean age and water hardness change cook times. Always use the squash test, not t
 
 ---
 
+## Cooking Frozen Broccoli
+
+Bagged frozen broccoli is only **blanched** (dipped in hot water for a minute), not fully cooked. Frozen vegetables have been linked to *Listeria* outbreaks, so **always cook frozen broccoli until it is steaming hot all the way through (165°F)**, even when you will eat it cold later.
+
+**Which method each recipe uses:**
+- Recipes 1 and 2: rice cooker steamer basket (it is already running).
+- Recipe 3: microwave, then chill.
+- Recipes 4 and 5: air fryer (same basket as the rest of the food).
+
+**Amount and macros:** 1 cup frozen florets ≈ 90 g = 25 kcal, 2.5 g protein, 5 g carbs, 0.3 g fat, 2.7 g fiber.
+
+### Why cook it
+- **Do not eat frozen broccoli straight from the bag**, and do not just thaw it. Thawing is not cooking.
+- **8 minutes in an oven is not enough.** It mostly thaws the broccoli. An oven needs about 20–25 minutes at 400°F, which is why this file uses the three faster methods below instead.
+- Cook it **straight from frozen**. Do not thaw it on the counter first.
+
+### Rice cooker
+Best for Recipes 1 and 2, because the cooker is already running.
+1. Put up to 1 cup [~90 g] frozen florets in the **steamer basket** (or lay them on top of the grains, like the chicken in Recipe 1).
+2. Press Start with the rest of the recipe. The broccoli cooks for the whole 15–20 minute cycle.
+3. It comes out soft. If your cooker has a separate **Steam** setting, you can also steam broccoli alone: 1 cup water in the pot, broccoli in the basket, steam 8–10 minutes.
+
+### Air fryer
+Best texture: browned edges, firm stems. Used in Recipes 4 and 5.
+1. Toss up to 2 cups frozen florets with 1/2 tsp oil and a pinch of salt.
+2. Spread in **one layer**. Do not thaw first.
+3. Air fry at **400°F for 10–14 minutes**, shaking halfway. Frozen broccoli releases water, so a crowded basket steams instead of crisping.
+
+### Microwave
+Fastest. Used in Recipe 3.
+1. Put the florets in a microwave-safe bowl with **2 tbsp water**.
+2. Cover loosely (a plate or vented lid, not tight plastic wrap touching the food).
+3. Microwave on high: **1 cup → 3–4 minutes, 2 cups → 5–6 minutes.** Stir halfway.
+4. Let stand 1 minute, then drain.
+
+### Done test & storing
+- **Done when:** steaming hot everywhere, no icy or cold spots, and a fork slides easily into the thickest stem. A thermometer in a stem should read 165°F.
+- **Microwaves heat unevenly.** Stir and check a few pieces from the middle of the bowl.
+- **Eating it cold (Recipe 3):** cook it fully first, cool it, and put it in the fridge within 2 hours. Eat within 3–4 days.
+- **The bag:** Keep it frozen and sealed. If the bag thaws by accident, cook all of it right away. Do not refreeze it raw.
+
+---
+
 ## Grocery Shopping List
 
 ### Kitchen Tools
@@ -94,7 +138,6 @@ Bean age and water hardness change cook times. Always use the squash test, not t
 - [ ] Dry soybeans
 - [ ] Dry beans & peas to soak and boil (chickpeas, dried peas, black beans, kidney beans)
 - [ ] Canned chickpeas or beans as a backup (1–2 cans, no-salt-added)
-- [ ] Rolled oats
 - [ ] Low-sodium chicken or vegetable bone broth
 
 ### Nuts, Seeds & Oils
@@ -107,7 +150,6 @@ Bean age and water hardness change cook times. Always use the squash test, not t
 - [ ] Ground turmeric, ground cumin, chaat masala, smoked paprika or chili powder
 - [ ] Frozen green peas or shelled edamame
 - [ ] Frozen broccoli florets
-- [ ] Frozen mixed berries
 
 ---
 
@@ -119,16 +161,16 @@ Bean age and water hardness change cook times. Always use the squash test, not t
 | 1+ | …with Fiber boost | Rice cooker | 20 min | 959 | 78 g | 112 g | 23 g | 25 g |
 | 2 | Buckwheat (Phapar) Power Porridge | Rice cooker | 20 min | 585 | 30 g | 66 g | 25 g | 10 g |
 | 2+ | …with Fiber boost | Rice cooker | 20 min | 815 | 44 g | 101 g | 30 g | 19 g |
-| 3 | Zero-Cook Yogurt & Chickpea Bowl | None | 5 min | 473 | 37 g | 40 g | 20 g | 11 g |
-| 3+ | …with Fiber boost | None | 5 min | 588 | 43 g | 59 g | 22 g | 16 g |
+| 3 | Zero-Cook Yogurt & Chickpea Bowl | No cooking | 5 min | 473 | 37 g | 40 g | 20 g | 11 g |
+| 3+ | …with Fiber boost | No cooking | 5 min | 588 | 43 g | 59 g | 22 g | 16 g |
 | 4 | Crispy Air-Fried Soybean Chaat Bowl | Air fryer | 25–35 min | 436 | 35 g | 32 g | 19 g | 7 g |
 | 4+ | …with Fiber boost | Air fryer | 25–35 min | 609 | 43 g | 56 g | 25 g | 16 g |
 | 5 | Air-Fryer Chicken, Chickpea & Broccoli Basket | Air fryer | 18 min | 433 | 52 g | 29 g | 13 g | 8 g |
 | 5+ | …with Fiber boost | Air fryer | 18 min | 548 | 62 g | 41 g | 17 g | 14 g |
-| 6 | Overnight Protein Oats & Chia Jar | None (overnight) | 5 min | 433 | 28 g | 44 g | 17 g | 11 g |
-| 6+ | …with Fiber boost | None (overnight) | 5 min | 508 | 30 g | 55 g | 20 g | 15 g |
 
-All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone broth adds about 5–10 g protein. Chicken thighs add about 40–60 kcal and 5 g fat. Brands vary, so treat these as close estimates. "Cooked beans" means home-cooked or canned. The macros are about the same.
+All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone broth adds about 5–10 g protein. Brands vary, so treat these as close estimates. "Cooked beans" means home-cooked or canned. The macros are about the same.
+
+**Reading the swap tables:** the "Change" column shows how the whole recipe changes when you make that swap, in this order: **kcal / protein g / carbs g / fat g / fiber g**. For example, "+18 / +1.5 / +4 / +0.3 / +2" means 18 more kcal, 1.5 g more protein, and so on.
 
 ---
 
@@ -176,6 +218,7 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 - **Rinse the lentils** and pick out any small stones.
 - **Leftovers:** Cooked grains can grow bacteria if they sit warm. Cool leftovers and refrigerate within 2 hours. Eat within 3–4 days, and reheat until steaming hot.
 - **Home-cooked beans or peas:** Boil them fully first (see "Cooking Dry Beans & Peas at Home"). The rice cooker cycle only reheats them. It is **not** enough to cook soaked raw beans, and it is not a safe way to cook kidney beans.
+- **Frozen peas, edamame, or broccoli:** Put them in at Start so they cook for the whole cycle. Stirring them in at the end does not cook them. See "Cooking Frozen Broccoli".
 
 ### Fiber Boost (+13 g fiber)
 
@@ -188,15 +231,24 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 
 ### Change It Up
 
-**You can swap the red lentils 1:1 for these.** They cook in the same 15–20 minute cycle with no soaking:
+**Swap the red lentils** for one of these. Dals cook in the same 15–20 minute cycle with no soaking:
 
-| Use instead of red lentils | Notes |
-|----------------------------|-------|
-| Split yellow moong dal | Same cook time. Mild and easy to digest. |
-| Split washed urad dal (white "dhuli" urad) | Same cook time. Creamier texture. |
-| Cooked beans or peas, home-cooked or canned (black, chickpea, kidney, cannellini, dried peas) | Must already be boiled until soft. Lay on top with the chicken. Use 1 cup water total, because the beans are already cooked. |
+| Use instead of 1/3 cup red lentils | Amount | Change (kcal / P / C / F / Fiber) | Notes |
+|------------------------------------|--------|-----------------------------------|-------|
+| Split yellow moong dal | 1/3 cup [~64 g] dry | −3 / −0.5 / 0 / −0.2 / −1.5 | Same cook time. Mild and easy to digest. |
+| Split washed urad dal (white "dhuli" urad) | 1/3 cup [~64 g] dry | −7 / 0 / 0 / 0 / −0.5 | Same cook time. Creamier texture. |
+| Cooked black or kidney beans | 1 cup [~175 g] cooked | 0 / −1 / +2 / 0 / +4 to +8 | Must already be boiled until soft. Lay on top with the chicken. Use 1 cup water total. |
+| Cooked chickpeas | 1 cup [~165 g] cooked | +44 / −1.5 / +7 / +3 / +5.5 | Same as above. |
+| Cooked whole dried peas (matar / vatana) | 1 cup [~195 g] cooked | +6 / 0 / +3 / 0 / +9 | Same as above. Highest fiber swap. |
 
-**Other swaps:** Chicken breast → boneless thighs (same time, juicier). Spinach → frozen peas. Hemp seeds → pumpkin seeds.
+**Other swaps:**
+
+| Swap | Use instead | Amount | Change (kcal / P / C / F / Fiber) | Notes |
+|------|-------------|--------|-----------------------------------|-------|
+| Chicken breast | Boneless, skinless thighs | 5 oz [~140 g] raw | +5 / −3 / 0 / +2 / 0 | Same time. Juicier. Still check 165°F. |
+| Spinach | **Frozen broccoli** | 1 cup [~90 g] frozen | +18 / +1.5 / +4 / +0.3 / +2 | Rice cooker method: in the steamer basket at Start. See "Cooking Frozen Broccoli". |
+| Spinach | Frozen peas | 1/2 cup [~70 g] frozen | +48 / +3 / +9 / +0.3 / +2.8 | Add at Start, not at the end. |
+| Hemp seeds | Pumpkin seeds | 1 tbsp [~9 g] | −5 / −0.3 / 0 / −1 / 0 | Crunchier. |
 
 **Do NOT use these in this recipe:**
 
@@ -208,6 +260,7 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 | Whole green or brown lentils | Stay firm in one cycle. |
 | Soaked but unboiled kidney beans, chickpeas, peas, or soybeans | Will not cook through. **Undercooked kidney beans are toxic** and can make you very sick. Boil them fully first, or use canned. |
 | Brown rice instead of quinoa | Takes much longer than the dal and chicken. |
+| Frozen broccoli or peas stirred in at the end | The leftover heat does not cook them through. Put them in at Start. |
 
 ---
 
@@ -244,6 +297,7 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 - **Rotisserie chicken (if you use it):** Refrigerate within 2 hours of buying. Eat within 3–4 days.
 - **Leftover porridge:** Refrigerate within 2 hours. Reheat until steaming hot.
 - **Home-cooked beans or peas:** Only stir in beans that are already boiled until soft (see "Cooking Dry Beans & Peas at Home"). Stirring them into hot porridge warms them but does **not** cook them.
+- **Frozen broccoli:** Cook it in the steamer basket for the whole cycle, not stirred in at the end. See "Cooking Frozen Broccoli".
 
 ### Fiber Boost (+9 g fiber)
 
@@ -255,17 +309,25 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 
 ### Change It Up
 
-**You can add these to the buckwheat:**
+**Add one of these to the buckwheat:**
 
-| Use | How | Notes |
-|-----|-----|-------|
-| Split red lentils (masoor) | Cook with the buckwheat, +1/2 cup water per 1/4 cup dal | Makes it creamier. |
-| Split yellow moong dal | Cook with the buckwheat, +1/2 cup water per 1/4 cup dal | Mild flavor. |
-| Cooked chickpeas, white beans, or dried peas (home-cooked or canned) | Stir in at the end | Must already be boiled until soft. Goes well with tahini. |
-| Cooked black or kidney beans (home-cooked or canned) | Stir in at the end | Must already be boiled until soft. Goes well with peanut butter. |
-| Leftover cooked dal from Recipe 1 | Stir in at the end | Fastest option. |
+| Add | Amount | How | Change (kcal / P / C / F / Fiber) | Notes |
+|-----|--------|-----|-----------------------------------|-------|
+| Split red lentils (masoor) | 1/4 cup [~48 g] dry | Cook with the buckwheat, +1/2 cup water | +172 / +12 / +30 / +1 / +5 | Makes it creamier. |
+| Split yellow moong dal | 1/4 cup [~48 g] dry | Cook with the buckwheat, +1/2 cup water | +167 / +11.5 / +29 / +0.6 / +4 | Mild flavor. |
+| **Frozen broccoli** | 1 cup [~90 g] frozen | Rice cooker method: steamer basket at Start | +25 / +2.5 / +5 / +0.3 / +2.7 | See "Cooking Frozen Broccoli". |
+| Cooked chickpeas, white beans, or dried peas | 1/2 cup [~82–98 g] cooked | Stir in at the end | +115 / +6 / +19 / +2 / +5 | Must already be boiled until soft. Goes well with tahini. |
+| Cooked black or kidney beans | 1/2 cup [~86 g] cooked | Stir in at the end | +110 / +7 / +20 / +0.5 / +7.5 | Must already be boiled until soft. Goes well with peanut butter. |
+| Leftover cooked dal from Recipe 1 | 1/2 cup [~100 g] | Stir in, reheat until steaming | +114 / +9 / +20 / +0.4 / +7.8 | Fastest option. |
+| Baby spinach | 1 handful [~30 g] | Stir in at the end | +7 / +1 / +1 / 0 / +0.7 | Wilts in the heat. |
 
-**Other swaps:** Peanut butter → tahini. Eggs → 3 oz rotisserie chicken (about 140 kcal, 25 g protein). Hemp → pumpkin seeds. Add a handful of spinach at the end.
+**Other swaps:**
+
+| Swap | Use instead | Amount | Change (kcal / P / C / F / Fiber) | Notes |
+|------|-------------|--------|-----------------------------------|-------|
+| Peanut butter | Tahini | 1 tbsp [~15 g] | −6 / −1 / 0 / 0 / +0.4 | Nuttier, a little bitter. |
+| 2 boiled eggs | Rotisserie chicken (skinless) | 3 oz [~85 g] | −3 / +13.5 / −0.7 / −6.5 / 0 | Much more protein. |
+| Hemp seeds | Pumpkin seeds | 1 tbsp [~9 g] | −5 / −0.3 / 0 / −1 / 0 | Crunchier. |
 
 **Do NOT use these in this recipe:**
 
@@ -274,6 +336,7 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 | Chana dal, toor dal, whole urad | Will still be hard when the buckwheat is done. |
 | Whole green or brown lentils | Stay firm. |
 | Soaked but unboiled beans or peas of any kind | Will not cook through. **Undercooked kidney beans are toxic.** Boil them fully first. |
+| Frozen broccoli stirred in at the end | The porridge's heat does not cook it through. Use the steamer basket. |
 | Buckwheat flour | Turns into glue, not porridge. |
 
 ---
@@ -314,7 +377,8 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 - **Rinse canned chickpeas.** This removes up to about a third of the salt.
 - **Opened cans:** Move leftover beans to a covered container in the fridge. Eat within 3–4 days.
 - **Yogurt:** Keep it cold and check the date. Do not leave the bowl out for more than 2 hours.
-- **Wash the cucumber** before you cut it.
+- **Cucumber is eaten raw, so it needs no cooking.** Wash it under running water before you cut it (the knife carries dirt from the peel into the flesh). Refrigerate cut cucumber and eat within 2–3 days.
+- **Broccoli (if you swap it in):** It must be **cooked first**, then chilled. Never put frozen broccoli straight from the bag into this cold bowl. See "Cooking Frozen Broccoli".
 - **Chia:** Stir it into the yogurt so it gets wet. Do not eat it dry.
 
 ### Fiber Boost (+5 g fiber)
@@ -326,24 +390,31 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 
 ### Change It Up
 
-**You can swap the chickpeas for these:**
+**Swap the chickpeas** for one of these:
 
-| Use instead of chickpeas | Notes |
-|--------------------------|-------|
-| Cooked black beans | Add cumin and lemon. |
-| Cooked kidney beans | Add chaat masala and onion. Must have had the 10-minute rolling boil. |
-| Cooked cannellini / white beans | Mild. Good with lemon and pepper. |
-| Cooked whole dried peas (matar / vatana) | Classic with chaat masala, onion, and lemon. |
-| Leftover cooked dal from Recipe 1 | Already cooked, so it's safe cold. |
-| Crispy soybeans from Recipe 4 | Adds crunch and protein. |
+| Use instead of 1/2 cup chickpeas | Amount | Change (kcal / P / C / F / Fiber) | Notes |
+|----------------------------------|--------|-----------------------------------|-------|
+| Cooked black beans | 1/2 cup [~86 g] | −5 / +1 / +1 / −1.5 / +2.5 | Add cumin and lemon. |
+| Cooked kidney beans | 1/2 cup [~88 g] | −3 / +1.7 / +1 / −1.6 / +0.7 | Add chaat masala and onion. Must have had the 10-minute rolling boil. |
+| Cooked cannellini / white beans | 1/2 cup [~90 g] | +10 / +2.7 / +3.5 / −1.7 / +0.7 | Mild. Good with lemon and pepper. |
+| Cooked whole dried peas (matar / vatana) | 1/2 cup [~98 g] | +1 / +2 / +2 / −1.6 / +3 | Classic with chaat masala, onion, and lemon. |
+| Leftover cooked dal from Recipe 1 | 1/2 cup [~100 g] | −1 / +3 / +1 / −1.6 / +2.8 | Already cooked, so it's safe cold if refrigerated within 2 hours. |
+| Crispy soybeans from Recipe 4 | 1/4 cup [~25 g] roasted | −3 / +4 / −11 / +3.4 / −3 | Adds crunch and protein. |
 
-**Other swaps:** Peanuts → pumpkin seeds. Cucumber → diced tomato and onion.
+**Other swaps:**
+
+| Swap | Use instead | Amount | Change (kcal / P / C / F / Fiber) | Notes |
+|------|-------------|--------|-----------------------------------|-------|
+| Cucumber | **Frozen broccoli, cooked and chilled** | 1 cup [~90 g] frozen | +10 / +1.8 / +1.4 / +0.2 / +2.2 | Microwave method, then cool in the fridge. See "Cooking Frozen Broccoli". |
+| Cucumber | Diced tomato and red onion | 1/2 tomato [~60 g] + [~20 g] onion | +4 / 0 / +0.6 / 0 / +0.5 | Raw. Wash first. |
+| Roasted peanuts | Pumpkin seeds | 2 tbsp [~18 g] | −5 / +1 / −1 / −0.5 / −0.5 | Peanut-free. |
 
 **Do NOT use these in this recipe:**
 
 | Don't use | Why |
 |-----------|-----|
 | Soaked but uncooked dry beans or lentils | This bowl has no cooking step. **Raw beans are not safe to eat.** |
+| Frozen broccoli, peas, or edamame straight from the bag | Blanched, not cooked. Cook them first, then chill. |
 | Raw sprouts (moong, alfalfa) | Raw sprouts are a known source of food poisoning. Steam them first if you want them. |
 
 ---
@@ -389,6 +460,8 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 - **Soy allergy:** Skip this recipe if you are allergic to soy.
 - **Gas:** Soybeans are high in fiber. Start with a small portion if you don't eat them often.
 - **Other beans and peas:** Soybeans are the only dry bean in this file that you air fry straight after soaking (with the bite test). Any other bean or pea, like chickpeas for the fiber boost, must be **fully boiled first** (see "Cooking Dry Beans & Peas at Home"). For those, the air fryer only adds crunch.
+- **Cucumber is eaten raw.** Wash it under running water before you cut it. Refrigerate cut cucumber and eat within 2–3 days.
+- **Broccoli (if you swap it in):** Air fry it from frozen until steaming hot with a fork-tender stem. See "Cooking Frozen Broccoli".
 
 ### Fiber Boost (+9 g fiber)
 
@@ -402,13 +475,20 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 
 **Batch tip:** Air fry 1–2 cups of soaked soybeans at once. Use them as a snack or a crunchy topping for Recipes 1, 2, and 3.
 
-**You can use these instead of (or with) the soybeans:**
+**Use these instead of the soybeans:**
 
-| Use | How | Notes |
-|-----|-----|-------|
-| Black soybeans (dry) | Soak and air fry exactly like yellow soybeans | Do the same bite test. |
-| Cooked chickpeas or whole dried peas (home-cooked or canned) | Drain, pat very dry, air fry at 400°F for 15–20 min | Must be boiled until soft first. Then it's safe even if a little soft after air frying. |
-| Frozen shelled edamame | Air fry from frozen at 400°F for 12–15 min | Already blanched. Softer, not crunchy. |
+| Use instead of 1/3 cup dry soybeans | Amount | How | Change (kcal / P / C / F / Fiber) | Notes |
+|-------------------------------------|--------|-----|-----------------------------------|-------|
+| Black soybeans (dry) | 1/3 cup [~60 g] dry | Soak and air fry exactly like yellow soybeans | About the same | Do the same bite test. |
+| Cooked chickpeas | 1 cup [~165 g] cooked | Pat very dry, air fry at 400°F for 15–20 min | +1 / −7.5 / +27 / −8 / +7 | Must be boiled until soft first. Less protein. |
+| Cooked whole dried peas (matar / vatana) | 1 cup [~195 g] cooked | Pat very dry, air fry at 400°F for 15–20 min | −37 / −6 / +23 / −11 / +10 | Must be boiled until soft first. |
+| Frozen shelled edamame | 1 cup [~150 g] frozen | Air fry from frozen at 400°F for 12–15 min | −80 / −3.6 / −4 / −4 / +2.4 | Softer, not crunchy. Must be steaming hot. |
+
+**Other swaps:**
+
+| Swap | Use instead | Amount | Change (kcal / P / C / F / Fiber) | Notes |
+|------|-------------|--------|-----------------------------------|-------|
+| Cucumber | **Frozen broccoli** | 1 cup [~90 g] frozen | +2 / +1.5 / −0.4 / +0.1 / +1.9 | Air fryer method: add to the soybean basket for the **last 12–15 minutes**, shake together. See "Cooking Frozen Broccoli". |
 
 **Do NOT use these in this recipe:**
 
@@ -416,6 +496,7 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 |-----------|-----|
 | Soaked but unboiled kidney beans (rajma) | Air frying does not reliably destroy their toxin. **They can make you very sick.** Boil them fully first (10-minute rolling boil, then simmer until soft). |
 | Soaked but unboiled chickpeas, peas, chana dal, or other dry beans | Uneven cooking: the outside crisps while the inside can stay raw. Boil them fully first. |
+| Frozen broccoli added for only the last few minutes | It will still be icy inside. Give it the full 12–15 minutes. |
 
 ---
 
@@ -451,6 +532,7 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 ### Safety Notes
 - **Chicken must reach 165°F.** One layer and 1-inch cubes help it cook evenly. If a cube reads low, cook 3 more minutes and check again.
 - **Thaw frozen chicken in the fridge first.** Frozen-solid chunks can stay raw in the middle.
+- **Broccoli:** Air fry it from frozen. It is done when steaming hot with a fork-tender stem. See "Cooking Frozen Broccoli".
 - **Home-cooked beans or peas:** Boil them fully first (see "Cooking Dry Beans & Peas at Home"). 18 minutes in the air fryer is **not** enough to cook soaked raw beans.
 - **Use two bowls.** Toss the raw chicken in one bowl. Mix the dip in a clean bowl. Never put the dip in a bowl that held raw chicken.
 - **Oil:** Brush it on or use a pump mister. Aerosol cooking sprays can damage the nonstick coating on air fryer baskets, and flakes can come off into your food.
@@ -465,12 +547,14 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 
 ### Change It Up
 
-| Swap | Use instead | Notes |
-|------|-------------|-------|
-| Chicken breast | Boneless thighs | Same time. Juicier. |
-| Chicken | Extra-firm tofu, pressed and cubed | 400°F for 15 min. No thermometer needed. |
-| Broccoli | Frozen cauliflower, green beans, or Brussels sprouts | Same time. |
-| Chickpeas | Cooked black beans, kidney beans, or whole dried peas (home-cooked or canned) | Must be boiled until soft first. Pat very dry. They may split a little. |
+| Swap | Use instead | Amount | Change (kcal / P / C / F / Fiber) | Notes |
+|------|-------------|--------|-----------------------------------|-------|
+| Chicken breast | Boneless, skinless thighs | 5 oz [~140 g] raw | +5 / −3 / 0 / +2 / 0 | Same time. Juicier. Still check 165°F. |
+| Chicken | Extra-firm tofu, pressed and cubed | 1/2 block [~200 g] | +75 / −5 / +4 / +10.5 / +2 | 400°F for 15 min. No thermometer needed. |
+| Broccoli | Frozen cauliflower, green beans, or Brussels sprouts | 1 cup [~90 g] frozen | About the same (within 15 kcal and 1 g fiber) | Same time. Same "steaming hot" rule. |
+| Chickpeas | Cooked black beans | 1/2 cup [~86 g] | −5 / +1 / +1 / −1.5 / +2.5 | Must be boiled until soft first. Pat very dry. |
+| Chickpeas | Cooked kidney beans | 1/2 cup [~88 g] | −3 / +1.7 / +1 / −1.6 / +0.7 | Must have had the 10-minute rolling boil. May split a little. |
+| Chickpeas | Cooked whole dried peas | 1/2 cup [~98 g] | +1 / +2 / +2 / −1.6 / +3 | Must be boiled until soft first. |
 
 **Do NOT use these in this recipe:**
 
@@ -478,67 +562,3 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 |-----------|-----|
 | Chicken pieces bigger than 1 inch, or whole breasts | The outside burns before the inside reaches 165°F. |
 | Soaked but unboiled beans or peas (any kind) | Will not cook through in 18 minutes. **Undercooked kidney beans are toxic.** Boil them fully first. |
-
----
-
-## 6. Overnight Protein Oats & Chia Jar
-
-### Primary Recipe
-
-**Ingredients:**
-- 1/3 cup [~30 g] rolled oats
-- 1 tbsp [~12 g] chia seeds
-- 3/4 cup [~170 g] Greek yogurt
-- 1/2 cup [~120 ml] water
-- 1/2 cup [~75 g] frozen mixed berries
-- 1 tbsp peanut butter
-- Pinch of salt
-
-**Steps:**
-1. Put everything in a jar and stir well.
-2. Close the lid and refrigerate overnight (at least 4 hours).
-3. Eat cold in the morning. No cooking.
-
-### Macro Breakdown
-
-| Ingredient | Amount | kcal | Protein | Carbs | Fat | Fiber |
-|------------|--------|-----:|--------:|------:|----:|------:|
-| Rolled oats | 30 g | 117 | 5 g | 20 g | 2 g | 3 g |
-| Chia seeds | 12 g | 58 | 2 g | 5 g | 3.7 g | 4 g |
-| Greek yogurt, 2% | 170 g | 125 | 17 g | 6.5 g | 3.4 g | 0 g |
-| Frozen mixed berries | 75 g | 38 | 0.5 g | 9 g | 0.2 g | 2.5 g |
-| Peanut butter | 1 tbsp | 95 | 3.5 g | 3.5 g | 8 g | 1 g |
-| **Total** | | **433** | **28 g** | **44 g** | **17 g** | **11 g** |
-
-Using 1/2 cup 2% milk instead of water adds about 60 kcal and 4 g protein.
-
-### Safety Notes
-- **Keep it in the fridge** the whole time. Never leave it out overnight on the counter.
-- **Eat within 3 days.**
-- **Frozen berries:** Frozen berries have been linked to rare outbreaks of hepatitis A and norovirus. The risk is low for most healthy adults. If you are pregnant or have a weak immune system, heat the berries in the microwave until steaming hot, then cool them before you add them.
-- **Gluten:** Oats are often processed with wheat. If you have celiac disease, buy oats labeled "certified gluten-free."
-
-### Fiber Boost (+4 g fiber)
-
-| Add | Amount | kcal | Protein | Carbs | Fat | Fiber |
-|-----|--------|-----:|--------:|------:|----:|------:|
-| Ground flaxseed (add 2 tbsp more water) | 1 tbsp | 37 | 1 g | 2 g | 3 g | 2 g |
-| Extra frozen berries | +1/2 cup [~75 g] | 38 | 0.5 g | 9 g | 0.2 g | 2.5 g |
-| **New total** | | **508** | **30 g** | **55 g** | **20 g** | **15 g** |
-
-### Change It Up
-
-| Swap | Use instead | Notes |
-|------|-------------|-------|
-| Rolled oats | Quick oats | Softer texture. |
-| Water | Soy milk or 2% milk | Soy milk adds the most protein. |
-| Berries | Diced apple, banana, or frozen mango | Apple adds the most fiber. |
-| Peanut butter | Almond butter or tahini | Similar macros. |
-| Greek yogurt | Skyr | Slightly more protein. |
-
-**Do NOT use these in this recipe:**
-
-| Don't use | Why |
-|-----------|-----|
-| Steel-cut oats | Stay hard and chewy without cooking. |
-| Flavored instant oat packets | Usually high in added sugar. |

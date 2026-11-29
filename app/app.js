@@ -201,6 +201,7 @@
 
   function infoLabel(title) {
     if (/macro|summary/i.test(title)) return 'Overview';
+    if (/broccoli/i.test(title)) return 'Broccoli';
     if (/bean|pea/i.test(title)) return 'Bean Safety';
     if (/safety/i.test(title)) return 'General Safety';
     if (/grocer|shopping/i.test(title)) return 'Groceries';
@@ -259,7 +260,15 @@
       if (m) recipes.push({ id: 'r' + m[1], kind: 'recipe', num: m[1], name: m[2].replace(/\*\(.*?\)\*/g, '').trim(), sec });
       else infos.push({ id: slug(infoLabel(sec.title)) || slug(sec.title), kind: 'info', name: sec.title.replace(/\s*\(.*?\)\s*$/, ''), label: infoLabel(sec.title), sec });
     }
-    const order = ['overview', 'general-safety', 'bean-safety', 'groceries'];
+    // A long intro above the tabs squeezes the panel on phones, so it becomes its own first tab.
+    for (const v of infos) {
+      const s = v.sec;
+      if (v.id !== 'groceries' && s.subs.length && s.intro.join(' ').length > 240) {
+        s.subs.unshift({ title: 'Start here', lines: s.intro });
+        s.intro = [];
+      }
+    }
+    const order = ['overview', 'general-safety', 'bean-safety', 'broccoli', 'groceries'];
     infos.sort((a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99));
     return { recipes, infos, all: [...recipes, ...infos] };
   }
