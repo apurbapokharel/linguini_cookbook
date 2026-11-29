@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Linguini Cookbook</title>
+  <meta name="description" content="Quick, high-protein, high-fiber rice cooker and air fryer recipes.">
+  <meta name="theme-color" content="#2f6b4f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cookbook">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><img src="icons/favicon.png" alt=""><span>Linguini Cookbook</span></div>
+      <nav class="views" id="views" aria-label="Recipes"></nav>
+    </header>
+    <main id="main" aria-live="polite">
+      <p class="loading">Loading recipes…</p>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
