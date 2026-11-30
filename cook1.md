@@ -157,8 +157,8 @@ Fastest. Used in Recipe 3.
 
 | # | Recipe | Cook method | Time | kcal | Protein | Carbs | Fat | Fiber |
 |---|--------|-------------|------|-----:|--------:|------:|----:|------:|
-| 1 | Quinoa, Dal & Chicken Bowl | Rice cooker | 20 min | 757 | 66 g | 80 g | 19 g | 12 g |
-| 1+ | …with Fiber boost | Rice cooker | 20 min | 959 | 78 g | 112 g | 23 g | 25 g |
+| 1 | Quinoa, Dal & Chicken Bowl | Rice cooker | 40 min | 757 | 66 g | 80 g | 19 g | 12 g |
+| 1+ | …with Fiber boost | Rice cooker | 40 min | 959 | 78 g | 112 g | 23 g | 25 g |
 | 2 | Buckwheat (Phapar) Power Porridge | Rice cooker | 20 min | 585 | 30 g | 66 g | 25 g | 10 g |
 | 2+ | …with Fiber boost | Rice cooker | 20 min | 815 | 44 g | 101 g | 30 g | 19 g |
 | 3 | Zero-Cook Yogurt & Chickpea Bowl | No cooking | 5 min | 473 | 37 g | 40 g | 20 g | 11 g |
@@ -192,8 +192,10 @@ All numbers assume water (not broth), 2% Greek yogurt, and chicken breast. Bone 
 1. Mix the chicken with the marinade. Leave it in the fridge for 15 minutes to overnight.
 2. Dump the quinoa, dal, liquid, and salt into your rice cooker.
 3. Place the chicken right on top (or in the steamer basket). Do not stir it to the bottom.
-4. Close the lid, press Start, and walk away until it switches to Warm (about 15–20 minutes).
-5. Check the biggest chicken cube with a thermometer. It must read 165°F.
+4. Close the lid, press Start, and walk away. Keep the lid closed. Opening it lets heat out and makes the cycle longer.
+5. **If it has not switched to Warm by 30 minutes, switch it to Warm yourself.** Waiting longer only burns the bottom.
+6. **Let it sit with the lid closed for 10 minutes.** The quinoa and lentils soak up the remaining liquid. A little liquid left is normal, because red lentils cook into a soft, creamy dal.
+7. Check the biggest chicken cube with a thermometer. It must read 165°F.
 
 **Toppings:** Stir in 1 big handful [~30 g] baby spinach (the heat wilts it instantly), 1 tsp ghee, 2 tbsp Greek yogurt, and 1 tbsp hemp seeds.
 
