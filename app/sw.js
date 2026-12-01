@@ -1,10 +1,12 @@
-// Offline support. Bump VERSION whenever app files (not cook1.md) change.
-const VERSION = 'v3';
+// Offline support. Network first (so updates show up on the next open), cache as the offline fallback.
+// Bump VERSION whenever the list of app files changes.
+const VERSION = 'v4';
 const CACHE = `linguini-cookbook-${VERSION}`;
 const SHELL = [
   './',
   'index.html',
   'styles.css',
+  'recipes.js',
   'app.js',
   'manifest.webmanifest',
   'icons/favicon.png',
@@ -12,7 +14,6 @@ const SHELL = [
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
-  '../cook1.md',
 ];
 
 self.addEventListener('install', (e) => {
@@ -32,30 +33,13 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-
-  // Recipes: always try the network first so edits to cook1.md show up; fall back to the cached copy offline.
-  if (url.pathname.endsWith('.md')) {
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(url.pathname, copy)); }
-          return res;
-        })
-        .catch(() => caches.match(url.pathname).then((r) => r || caches.match(req, { ignoreSearch: true })))
-    );
-    return;
-  }
-
-  // App shell: serve from cache instantly, refresh in the background.
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      const net = fetch(req)
-        .then((res) => {
-          if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
-          return res;
-        })
-        .catch(() => cached || (req.mode === 'navigate' ? caches.match('./') : undefined));
-      return cached || net;
-    })
+    fetch(req)
+      .then((res) => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        return res;
+      })
+      .catch(() => caches.match(req, { ignoreSearch: true })
+        .then((r) => r || (req.mode === 'navigate' ? caches.match('./') : undefined)))
   );
 });

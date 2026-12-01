@@ -1,450 +1,366 @@
-// Linguini Cookbook: renders ../cook1.md as a one-screen recipe app.
-// cook1.md is the single source of truth. Edit the markdown; the app follows.
+// Linguini Cookbook: pick a recipe, tap swaps and add-ons, get the final steps and macros.
 (() => {
   'use strict';
+  const RECIPES = window.RECIPES, GUIDES = window.GUIDES;
+  const $ = (s, r = document) => r.querySelector(s);
 
-  const MD_URL = '../cook1.md';
-  const BEAN_REF = 'Cooking Dry Beans & Peas at Home';
+  // ---- storage (per-viewer conveniences only; the app works without it) ----
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
+  };
 
-  // ---------------- tiny markdown renderer (the subset cook1.md uses) ----------------
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // ---- text helpers ----
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const n1 = (x) => { const r = Math.round(x * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
+  const signed = (x, unit = '') => (x > 0 ? '+' : x < 0 ? '−' : '±') + n1(Math.abs(x)) + unit;
+  const MAC = [
+    { k: 'kcal', label: 'kcal', unit: '' },
+    { k: 'p', label: 'Protein', unit: 'g' },
+    { k: 'c', label: 'Carbs', unit: 'g' },
+    { k: 'f', label: 'Fat', unit: 'g' },
+    { k: 'fib', label: 'Fiber', unit: 'g' },
+  ];
 
-  function inline(s) {
-    s = esc(s);
-    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
-    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    s = s.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<em>$2</em>');
-    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  // ---- state ----
+  let view = store.get('lc.view', RECIPES[0].id);
+  let tab = store.get('lc.tab', 'steps');
+  let guideTab = 0;
+  const sels = store.get('lc.sel', {});
+  const done = new Set(); // ticked-off steps for the current build
+  let needOpen = false;
+
+  const recipe = (id) => RECIPES.find((r) => r.id === id);
+  const guide = (id) => GUIDES.find((g) => g.id === id);
+
+  function defaults(r) {
+    const s = { slots: {}, add: {} };
+    r.slots.forEach((x) => { s.slots[x.key] = x.options[0].id; });
+    r.addons.forEach((a) => { if (a.on) s.add[a.id] = true; });
     return s;
   }
+  function selection(r) {
+    let s = sels[r.id];
+    if (!s || typeof s !== 'object') s = sels[r.id] = defaults(r);
+    s.slots = s.slots || {}; s.add = s.add || {};
+    r.slots.forEach((x) => { if (!x.options.some((o) => o.id === s.slots[x.key])) s.slots[x.key] = x.options[0].id; });
+    return s;
+  }
+  const isBase = (r, s) => JSON.stringify(normal(s)) === JSON.stringify(normal(defaults(r)));
+  const normal = (s) => ({ slots: s.slots, add: Object.keys(s.add).filter((k) => s.add[k]).sort() });
+  const save = () => store.set('lc.sel', sels);
 
-  const reItem = /^(\s*)([-*+]|\d+\.)\s+(.*)$/;
-  const reHead = /^(#{1,6})\s+(.*)$/;
-  const isHr = (l) => /^\s*(-{3,}|\*{3,})\s*$/.test(l);
-  const isTable = (l) => /^\s*\|/.test(l);
-  const isBlank = (l) => !l.trim();
-  const indentOf = (l) => l.match(/^\s*/)[0].length;
+  function compute(r, s) {
+    const o = {}, a = {};
+    r.slots.forEach((x) => { o[x.key] = x.options.find((p) => p.id === s.slots[x.key]); });
+    r.addons.forEach((x) => { if (s.add[x.id]) a[x.id] = x; });
+    const items = [...r.fixed, ...r.slots.map((x) => o[x.key]).filter((p) => p.m), ...Object.values(a)];
+    const tot = [0, 0, 0, 0, 0];
+    items.forEach((i) => i.m.forEach((v, k) => { tot[k] += v; }));
+    const ctx = { o, a };
+    const steps = r.steps(ctx).filter(Boolean).map((x) => (typeof x === 'string' ? { t: x } : x));
+    const picked = [...r.slots.map((x) => o[x.key]), ...Object.values(a)];
+    const safety = [...new Set([...picked.flatMap((p) => p.warn || []), ...r.safety])];
+    return {
+      o, a, items, tot, steps, safety,
+      bean: picked.some((p) => p.bean), kidney: picked.some((p) => p.kidney),
+      time: r.time(ctx),
+    };
+  }
+  const totalsOf = (r, s) => compute(r, s).tot;
 
-  function splitRow(line) {
-    let t = line.trim();
-    if (t.startsWith('|')) t = t.slice(1);
-    if (t.endsWith('|')) t = t.slice(0, -1);
-    return t.split('|').map((c) => c.trim());
+  // ---- skeleton ----
+  const el = {
+    app: $('#app'), nav: $('#nav'), hero: $('#hero'), build: $('#build'),
+    tabs: $('#tabs'), panel: $('#panel'), sheet: $('#sheet'),
+  };
+
+  function renderNav() {
+    el.nav.innerHTML = RECIPES.map((r) => `
+      <button class="rchip${view === r.id ? ' on' : ''}" data-view="${r.id}" style="--c:${r.color};--ci:${r.ink}" aria-current="${view === r.id}">
+        <span class="em">${r.emoji}</span><span class="nm">${esc(r.short)}</span>${r.tried ? '' : '<span class="new">new</span>'}
+      </button>`).join('') + `
+      <button class="rchip guides${view.startsWith('g:') ? ' on' : ''}" data-view="g:${GUIDES[0].id}" style="--c:#6d5a4a;--ci:#fff">
+        <span class="em">📖</span><span class="nm">Guides</span>
+      </button>`;
+    const on = $('.rchip.on', el.nav);
+    if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
-  function renderTable(rows) {
-    const head = splitRow(rows[0]);
-    let body = rows.slice(1);
-    let align = head.map(() => '');
-    if (body.length && /^[\s|:-]+$/.test(body[0])) {
-      align = splitRow(body[0]).map((c) => (/^:-+:$/.test(c) ? 'c' : /-+:$/.test(c) ? 'r' : ''));
-      body = body.slice(1);
-    }
-    const cls = (i) => (align[i] ? ` class="${align[i]}"` : '');
-    let h = '<div class="tbl"><table><thead><tr>';
-    head.forEach((c, i) => { h += `<th${cls(i)}>${inline(c)}</th>`; });
-    h += '</tr></thead><tbody>';
-    for (const r of body) {
-      const cells = splitRow(r);
-      const total = /total/i.test(cells[0] || '');
-      h += `<tr${total ? ' class="total"' : ''}>`;
-      head.forEach((_, i) => { h += `<td${cls(i)}>${inline(cells[i] || '')}</td>`; });
-      h += '</tr>';
-    }
-    return h + '</tbody></table></div>';
-  }
-
-  function parseList(lines, i) {
-    const first = reItem.exec(lines[i]);
-    const root = { indent: first[1].length, ordered: /\d/.test(first[2]), items: [] };
-    const stack = [root];
-    while (i < lines.length) {
-      const line = lines[i];
-      if (isBlank(line)) {
-        let j = i + 1;
-        while (j < lines.length && isBlank(lines[j])) j++;
-        if (j < lines.length && (reItem.test(lines[j]) || indentOf(lines[j]) > root.indent) && !isTable(lines[j])) { i = j; continue; }
-        break;
-      }
-      const m = reItem.exec(line);
-      if (m) {
-        const ind = m[1].length;
-        if (ind < root.indent) break;
-        while (stack.length > 1 && stack[stack.length - 1].indent > ind) stack.pop();
-        let cur = stack[stack.length - 1];
-        if (ind > cur.indent && cur.items.length) {
-          const nl = { indent: ind, ordered: /\d/.test(m[2]), items: [] };
-          cur.items[cur.items.length - 1].parts.push(nl);
-          stack.push(nl);
-          cur = nl;
-        }
-        cur.items.push({ parts: [m[3]] });
-      } else if (indentOf(line) > root.indent && !isTable(line) && !reHead.test(line.trim())) {
-        const ind = indentOf(line);
-        while (stack.length > 1 && stack[stack.length - 1].indent >= ind) stack.pop();
-        const cur = stack[stack.length - 1];
-        cur.items[cur.items.length - 1].parts.push(line.trim());
-      } else break;
-      i++;
-    }
-    return [renderList(root), i];
-  }
-
-  function renderList(list) {
-    const hasChecks = list.items.some((it) => typeof it.parts[0] === 'string' && /^\[[ xX]\]\s/.test(it.parts[0]));
-    const tag = list.ordered ? 'ol' : 'ul';
-    let h = `<${tag}${hasChecks ? ' class="checks"' : ''}>`;
-    for (const it of list.items) {
-      let out = '';
-      let afterList = false;
-      let text = [];
-      const flush = () => {
-        if (!text.length) return;
-        const t = inline(text.join(' '));
-        out += afterList ? `<div class="cont">${t}</div>` : t;
-        text = [];
-      };
-      it.parts.forEach((p, idx) => {
-        if (typeof p === 'string') {
-          const cb = idx === 0 && /^\[([ xX])\]\s+(.*)$/.exec(p);
-          if (cb) {
-            out += `<label><input type="checkbox" data-key="${esc(cb[2])}"><span>${inline(cb[2])}</span></label>`;
-          } else text.push(p);
-        } else {
-          flush();
-          out += renderList(p);
-          afterList = true;
-        }
-      });
-      flush();
-      h += `<li>${out}</li>`;
-    }
-    return h + `</${tag}>`;
-  }
-
-  function md(lines) {
-    let h = '';
-    let i = 0;
-    while (i < lines.length) {
-      const line = lines[i];
-      if (isBlank(line)) { i++; continue; }
-      let m;
-      if ((m = reHead.exec(line))) {
-        const lvl = Math.min(6, m[1].length + 1);
-        h += `<h${lvl}>${inline(m[2])}</h${lvl}>`;
-        i++; continue;
-      }
-      if (isHr(line)) { h += '<hr>'; i++; continue; }
-      if (isTable(line)) {
-        const rows = [];
-        while (i < lines.length && isTable(lines[i])) rows.push(lines[i++]);
-        h += renderTable(rows);
-        continue;
-      }
-      if (reItem.test(line)) {
-        const [html, next] = parseList(lines, i);
-        h += html; i = next; continue;
-      }
-      const para = [];
-      while (i < lines.length && !isBlank(lines[i]) && !reHead.test(lines[i]) && !isHr(lines[i]) && !isTable(lines[i]) && !reItem.test(lines[i])) {
-        para.push(lines[i++].trim());
-      }
-      h += `<p>${inline(para.join(' '))}</p>`;
-    }
-    return h;
-  }
-
-  // ---------------- document structure ----------------
-  function trimChunk(lines) {
-    let a = 0, b = lines.length;
-    while (a < b && (isBlank(lines[a]) || isHr(lines[a]))) a++;
-    while (b > a && (isBlank(lines[b - 1]) || isHr(lines[b - 1]))) b--;
-    return lines.slice(a, b);
-  }
-
-  function structure(text) {
-    const lines = text.replace(/\r/g, '').split('\n');
-    const doc = { title: '', intro: [], sections: [] };
-    let group = '', sec = null, sub = null;
-    for (const line of lines) {
-      let m;
-      if ((m = /^#\s+(.*)$/.exec(line))) {
-        if (!doc.title && !sec) doc.title = m[1].trim();
-        else { group = m[1].trim(); sec = null; sub = null; }
-        continue;
-      }
-      if ((m = /^##\s+(.*)$/.exec(line))) {
-        sec = { title: m[1].trim(), group, intro: [], subs: [], raw: '' };
-        doc.sections.push(sec);
-        sub = null;
-        continue;
-      }
-      if ((m = /^###\s+(.*)$/.exec(line)) && sec) {
-        sub = { title: m[1].trim(), lines: [] };
-        sec.subs.push(sub);
-        continue;
-      }
-      if (sec) sec.raw += line + '\n';
-      if (sub) sub.lines.push(line);
-      else if (sec) sec.intro.push(line);
-      else if (!group) doc.intro.push(line);
-    }
-    doc.intro = trimChunk(doc.intro);
-    for (const s of doc.sections) {
-      s.intro = trimChunk(s.intro);
-      s.subs.forEach((x) => { x.lines = trimChunk(x.lines); });
-    }
-    return doc;
-  }
-
-  const slug = (s) => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-  function infoLabel(title) {
-    if (/macro|summary/i.test(title)) return 'Overview';
-    if (/broccoli/i.test(title)) return 'Broccoli';
-    if (/bean|pea/i.test(title)) return 'Bean Safety';
-    if (/safety/i.test(title)) return 'General Safety';
-    if (/grocer|shopping/i.test(title)) return 'Groceries';
-    return title.replace(/\(.*?\)/g, '').split(/[:—-]/)[0].trim();
-  }
-
-  function tabLabel(title) {
-    const t = title.trim();
-    let m;
-    if (/^primary/i.test(t)) return 'Recipe';
-    if (/^macro/i.test(t)) return 'Macros';
-    if (/^safety/i.test(t)) return 'Safety';
-    if ((m = /^fiber boost\s*\(\+?\s*(\d+)\s*g/i.exec(t))) return `Fiber +${m[1]}g`;
-    if (/^fiber/i.test(t)) return 'Fiber Boost';
-    if (/^change it up/i.test(t)) return 'Swaps';
-    if (/^step by step/i.test(t)) return 'Steps';
-    if (/cook times?/i.test(t)) return 'Cook Times';
-    if (/^warning/i.test(t)) return '⚠ ' + t.replace(/^warning:\s*/i, '').replace(/^./, (c) => c.toUpperCase());
-    if (/storing|cooling/i.test(t)) return 'Storing';
-    if (/^amounts/i.test(t)) return 'Amounts';
-    return t.length > 22 ? t.slice(0, 20) + '…' : t;
-  }
-
-  // Pull per-recipe numbers from the "Macro Summary" table (rows like "| 1 | ... |" and "| 1+ | ... |").
-  function summaryRows(doc) {
-    const out = {};
-    const sec = doc.sections.find((s) => /macro summary/i.test(s.title));
-    if (!sec) return out;
-    const rows = sec.intro.filter(isTable);
-    if (rows.length < 3) return out;
-    const head = splitRow(rows[0]).map((h) => h.toLowerCase());
-    const col = (re) => head.findIndex((h) => re.test(h));
-    const idx = { method: col(/method/), time: col(/time/), kcal: col(/kcal|cal/), p: col(/protein/), c: col(/carb/), f: col(/fat/), fib: col(/fiber/) };
-    for (const r of rows.slice(2)) {
-      const cells = splitRow(r);
-      const m = /^(\d+)(\+?)$/.exec(cells[0] || '');
-      if (!m) continue;
-      const get = (k) => (idx[k] >= 0 ? (cells[idx[k]] || '').replace(/\*/g, '') : '');
-      const rec = { method: get('method'), time: get('time'), kcal: get('kcal'), p: get('p'), c: get('c'), f: get('f'), fib: get('fib') };
-      out[m[1] + (m[2] ? '+' : '')] = rec;
-    }
-    return out;
-  }
-
-  // ---------------- app ----------------
-  const $views = document.getElementById('views');
-  const $main = document.getElementById('main');
-  let VIEWS = [];
-  let SUMMARY = {};
-  let DOC = null;
-
-  function buildViews(doc) {
-    const recipes = [], infos = [];
-    for (const sec of doc.sections) {
-      const m = /^(\d+)\.\s*(.*)$/.exec(sec.title);
-      if (m) recipes.push({ id: 'r' + m[1], kind: 'recipe', num: m[1], name: m[2].replace(/\*\(.*?\)\*/g, '').trim(), sec });
-      else infos.push({ id: slug(infoLabel(sec.title)) || slug(sec.title), kind: 'info', name: sec.title.replace(/\s*\(.*?\)\s*$/, ''), label: infoLabel(sec.title), sec });
-    }
-    // A long intro above the tabs squeezes the panel on phones, so it becomes its own first tab.
-    for (const v of infos) {
-      const s = v.sec;
-      if (v.id !== 'groceries' && s.subs.length && s.intro.join(' ').length > 240) {
-        s.subs.unshift({ title: 'Start here', lines: s.intro });
-        s.intro = [];
-      }
-    }
-    const order = ['overview', 'general-safety', 'bean-safety', 'broccoli', 'groceries'];
-    infos.sort((a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99));
-    return { recipes, infos, all: [...recipes, ...infos] };
-  }
-
-  function renderNav(v) {
-    let h = '';
-    const groups = [];
-    for (const r of v.recipes) {
-      if (!groups.length || groups[groups.length - 1].name !== r.sec.group) groups.push({ name: r.sec.group, items: [] });
-      groups[groups.length - 1].items.push(r);
-    }
-    for (const g of groups) {
-      if (g.name) h += `<div class="label">${inline(g.name)}</div>`;
-      for (const r of g.items) {
-        h += `<button class="chip" data-view="${r.id}" title="${esc(r.name)}"><span class="n">${r.num}</span><span class="t">${inline(r.name)}</span></button>`;
-      }
-    }
-    h += '<span class="sep" aria-hidden="true"></span><div class="label">Reference</div>';
-    for (const r of v.infos) h += `<button class="chip info" data-view="${r.id}"><span class="t">${esc(r.label)}</span></button>`;
-    $views.innerHTML = h;
-  }
-
-  function pillsFor(num) {
-    const s = SUMMARY[num];
-    if (!s) return '';
-    const b = SUMMARY[num + '+'];
-    const pill = (val, lbl, cls = '') => (val ? `<span class="pill ${cls}"><b>${esc(val)}</b> ${lbl}</span>` : '');
-    return `<div class="pills">${pill(s.kcal, 'kcal')}${pill(s.p, 'protein')}${pill(s.c, 'carbs')}${pill(s.f, 'fat')}${pill(s.fib, 'fiber', 'fiber')}${
-      b && b.fib ? `<span class="pill boost">boosted: <b>${esc(b.fib)}</b> fiber</span>` : ''}</div>`;
-  }
-
-  function header(view) {
-    if (view.kind === 'recipe') {
-      const s = SUMMARY[view.num];
-      const meta = s ? [s.method, s.time].filter(Boolean).join(' · ') : '';
-      return `<div class="vhead"><div class="num">${view.num}</div><div>
-        ${view.sec.group ? `<div class="group">${inline(view.sec.group)}</div>` : ''}
-        <h2>${inline(view.name)}</h2>${meta ? `<div class="meta">${esc(meta)}</div>` : ''}</div></div>${pillsFor(view.num)}`;
-    }
-    return `<div class="vhead"><div><h2>${inline(view.name)}</h2></div></div>`;
-  }
-
-  const isDanger = (t) => /safety|warning/i.test(t);
-
-  function panelHtml(view, tabIndex) {
-    const sec = view.sec;
-    if (view.id === 'groceries') {
-      const parts = sec.subs.map((s) => `<section><h3>${inline(s.title)}</h3>${md(s.lines)}</section>`).join('');
-      return `<div class="toolbar"><button class="btn" data-action="clear-checks">Uncheck all</button></div>${md(sec.intro)}<div class="grocery">${parts}</div>`;
-    }
-    if (!sec.subs.length) {
-      const intro = view.id === 'overview' && DOC.intro.length ? md(DOC.intro) + '<hr>' : '';
-      return intro + md(sec.intro);
-    }
-    const sub = sec.subs[tabIndex] || sec.subs[0];
-    return md(sub.lines);
-  }
-
-  function render(id, tabIndex = 0) {
-    const view = VIEWS.all.find((v) => v.id === id) || VIEWS.all.find((v) => v.id === 'overview') || VIEWS.all[0];
-    if (!view) return;
-    const sec = view.sec;
-    const tabbed = sec.subs.length && view.id !== 'groceries';
-    if (tabIndex >= sec.subs.length) tabIndex = 0;
-
-    $views.querySelectorAll('.chip').forEach((c) => {
-      const on = c.dataset.view === view.id;
-      c.setAttribute('aria-current', on ? 'true' : 'false');
-      if (on) c.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  // ---- macro ring ----
+  const RAD = 34, CIRC = 2 * Math.PI * RAD;
+  function ringSegs(t) {
+    const pk = t[1] * 4, ck = t[2] * 4, fk = t[3] * 9, sum = pk + ck + fk || 1;
+    let start = 0;
+    return [['p', pk], ['c', ck], ['f', fk]].map(([k, v]) => {
+      const len = (v / sum) * CIRC, gap = 2.5;
+      const seg = { k, dash: `${Math.max(len - gap, 0)} ${CIRC}`, off: -start };
+      start += len;
+      return seg;
     });
-
-    let h = header(view);
-    if (view.kind === 'recipe' && sec.raw.includes(BEAN_REF)) {
-      const beans = VIEWS.all.find((v) => v.id === 'bean-safety');
-      if (beans) h += `<button class="banner" data-view="${beans.id}"><span>⚠ Uses beans or peas? Boil them fully first.</span><span class="go">Bean Safety</span></button>`;
-    }
-    if (tabbed && sec.intro.length) h += `<div class="lead">${md(sec.intro)}</div>`;
-    if (tabbed) {
-      h += '<div class="tabs" role="tablist">';
-      sec.subs.forEach((s, i) => {
-        h += `<button class="tab${isDanger(s.title) ? ' danger' : ''}" role="tab" aria-selected="${i === tabIndex}" data-tab="${i}" title="${esc(s.title)}">${esc(tabLabel(s.title))}</button>`;
-      });
-      h += '</div>';
-    }
-    const danger = tabbed ? isDanger(sec.subs[tabIndex].title) : isDanger(sec.title) && view.id !== 'bean-safety';
-    h += `<div class="panel${danger ? ' danger' : ''}" role="tabpanel" tabindex="0">${panelHtml(view, tabIndex)}</div>`;
-    $main.innerHTML = h;
-
-    const activeTab = $main.querySelector('.tab[aria-selected="true"]');
-    if (activeTab) activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    restoreChecks();
-    document.title = (view.kind === 'recipe' ? `${view.num}. ${view.name}` : view.label) + ' · Linguini Cookbook';
-    store('last', `${view.id}/${tabIndex}`);
+  }
+  function tween(node, to, fmt) {
+    const from = parseFloat(node.dataset.v || to);
+    node.dataset.v = to;
+    if (from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) { node.textContent = fmt(to); return; }
+    const t0 = performance.now(), dur = 450;
+    const step = (now) => {
+      const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      node.textContent = fmt(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
 
-  // ---------------- routing ----------------
-  function parseHash() {
-    const m = /^#\/([\w-]+)(?:\/(\d+))?/.exec(location.hash);
-    return m ? [m[1], Number(m[2] || 0)] : null;
+  function renderHero(r) {
+    el.hero.innerHTML = `
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 84 84"><circle class="track" cx="42" cy="42" r="${RAD}"/>
+          ${['p', 'c', 'f'].map((k) => `<circle class="seg ${k}" cx="42" cy="42" r="${RAD}" stroke-dasharray="0 ${CIRC}"/>`).join('')}
+        </svg>
+        <div class="k"><b data-m="kcal">0</b><small>kcal</small></div>
+      </div>
+      <div class="hinfo">
+        <h1 class="title"><span class="num">${r.num}</span>${esc(r.title)}</h1>
+        <div class="pills"><span class="pill">${r.method === 'Air fryer' ? '💨' : r.method === 'Rice cooker' ? '🍚' : '🥄'} ${esc(r.method)}</span><span class="pill" data-time>⏱</span></div>
+        <div class="stats">
+          ${MAC.slice(1).map((m, i) => `<div class="stat ${m.k}"><b data-m="${m.k}">0</b><small>${m.label}</small></div>`).join('')}
+        </div>
+      </div>`;
   }
-  function go(id, tab = 0) {
-    const h = `#/${id}/${tab}`;
-    if (location.hash === h) render(id, tab);
-    else location.hash = h;
+  function updateHero(c) {
+    MAC.forEach((m, i) => {
+      const node = $(`[data-m="${m.k}"]`, el.hero);
+      tween(node, Math.round(c.tot[i] * (i ? 1 : 1)), (v) => (i ? Math.round(v) + 'g' : Math.round(v)));
+    });
+    ringSegs(c.tot).forEach((s) => {
+      const node = $(`.seg.${s.k}`, el.hero);
+      node.setAttribute('stroke-dasharray', s.dash);
+      node.setAttribute('stroke-dashoffset', s.off);
+    });
+    $('[data-time]', el.hero).textContent = '⏱ ' + c.time;
   }
-  window.addEventListener('hashchange', () => {
-    const r = parseHash();
-    if (r) render(r[0], r[1]);
-  });
 
-  document.addEventListener('click', (e) => {
-    const v = e.target.closest('[data-view]');
-    if (v) { go(v.dataset.view, 0); return; }
-    const t = e.target.closest('[data-tab]');
-    if (t) {
-      const r = parseHash() || [VIEWS.all[0].id, 0];
-      go(r[0], Number(t.dataset.tab));
+  // ---- builder (swaps + add-ons) ----
+  function renderBuild(r, s) {
+    const base = isBase(r, s);
+    el.build.innerHTML = `
+      <div class="row"><span class="lbl">Swap</span>
+        ${r.slots.map((x) => {
+          const o = x.options.find((p) => p.id === s.slots[x.key]);
+          const changed = o.id !== x.options[0].id;
+          return `<button class="slot${changed ? ' changed' : ''}" data-slot="${x.key}" aria-haspopup="dialog">
+            <span class="em">${x.emoji}</span><span class="sl"><small>${esc(x.label)}</small>${esc(o.label)}</span><span class="car">▾</span></button>`;
+        }).join('')}
+      </div>
+      <div class="row"><span class="lbl">Add</span>
+        ${r.addons.map((a) => `<button class="add${s.add[a.id] ? ' on' : ''}" data-add="${a.id}" aria-pressed="${!!s.add[a.id]}">
+            <span class="em">${a.emoji}</span>${esc(a.label)}<span class="tick">${s.add[a.id] ? '✓' : '+'}</span></button>`).join('')}
+      </div>
+      <button class="reset" data-reset ${base ? 'disabled' : ''}>${base ? '★ Base recipe' : '↺ Back to base recipe'}</button>`;
+  }
+
+  // ---- tabs + panel ----
+  function renderTabs(list, current) {
+    el.tabs.innerHTML = list.map((t) => `<button class="tab${t.id === current ? ' on' : ''}" data-tab="${t.id}" role="tab" aria-selected="${t.id === current}">${t.label}</button>`).join('');
+  }
+
+  function beanBanner(c) {
+    if (!c.bean) return '';
+    return `<button class="banner ${c.kidney ? 'danger' : 'warn'}" data-view="g:beans">
+      <span class="bi">🫘</span><span><strong>${c.kidney ? 'Kidney beans: 10-minute rolling boil first.' : 'Beans must already be boiled until soft.'}</strong>
+      This recipe only warms them. Tap for the bean guide →</span></button>`;
+  }
+
+  function panelSteps(r, c) {
+    return `
+      ${beanBanner(c)}
+      <details class="needbox"${needOpen ? ' open' : ''}><summary>🧺 You need <small>${c.items.length} ingredients</small></summary>
+      <ul class="need">${c.items.map((i) => `<li><span>${esc(i.name)}</span><em>${esc(i.amt)}</em></li>`).join('')}</ul></details>
+      <h3 class="sub">Steps <small>tap a step to tick it off</small></h3>
+      <ol class="steps">${c.steps.map((st, i) => `<li class="${st.add ? 'chg' : ''}${done.has(i) ? ' done' : ''}" data-step="${i}"><span class="n">${i + 1}</span><span class="t">${md(st.t)}</span></li>`).join('')}</ol>`;
+  }
+
+  function panelSafety(r, c) {
+    return `
+      ${beanBanner(c)}
+      <ul class="safety">${c.safety.map((t) => `<li>${md(t)}</li>`).join('')}</ul>
+      <h3 class="sub no">Do NOT use in this recipe</h3>
+      <ul class="avoid">${r.avoid.map(([w, why]) => `<li><b>✕ ${md(w)}</b><span>${md(why)}</span></li>`).join('')}</ul>`;
+  }
+
+  function panelMacros(r, s, c) {
+    const baseTot = totalsOf(r, defaults(r));
+    const diff = c.tot.map((v, i) => v - baseTot[i]);
+    const changed = diff.some((d) => Math.abs(d) >= 0.05);
+    return `
+      ${changed ? `<p class="delta">Compared with the base recipe: ${MAC.map((m, i) => `<span class="${m.k}">${signed(diff[i], m.unit)} ${m.k === 'kcal' ? 'kcal' : m.label.toLowerCase()}</span>`).join('')}</p>` : '<p class="delta">This is the base recipe.</p>'}
+      <div class="tablewrap"><table class="mac">
+        <thead><tr><th>Ingredient</th>${MAC.map((m) => `<th>${m.k === 'kcal' ? 'kcal' : m.label[0] === 'F' && m.k === 'fib' ? 'Fib' : m.label}</th>`).join('')}</tr></thead>
+        <tbody>${c.items.map((i) => `<tr><td>${esc(i.name)}<small>${esc(i.amt)}</small></td>${i.m.map((v) => `<td>${n1(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+        <tfoot><tr><td>Total</td>${c.tot.map((v, i) => `<td>${i ? n1(v) : Math.round(v)}</td>`).join('')}</tr></tfoot>
+      </table></div>
+      <p class="muted">Grams per serving, approximate. Water (not broth), 2% Greek yogurt. Bone broth adds about 5–10 g protein.</p>`;
+  }
+
+  // ---- guides ----
+  function renderGuide(g) {
+    el.hero.innerHTML = `
+      <div class="gicon" aria-hidden="true">${g.emoji}</div>
+      <div class="hinfo"><h1 class="title">${esc(g.title)}</h1><p class="muted small">Reference guides. Read the bean guide before every bean recipe.</p></div>`;
+    el.build.innerHTML = `<div class="row">${GUIDES.map((x) => `<button class="add${x.id === g.id ? ' on' : ''}" data-view="g:${x.id}"><span class="em">${x.emoji}</span>${esc(x.title)}</button>`).join('')}</div>`;
+    if (g.grocery) {
+      el.tabs.innerHTML = '';
+      el.tabs.hidden = true;
+      const checks = store.get('lc.grocery', {});
+      el.panel.innerHTML = `<div class="grocery">${g.grocery.map(([sec, items]) => `
+        <section><h3 class="sub">${esc(sec)}</h3>${items.map((it) => `
+          <label class="gi"><input type="checkbox" data-g="${esc(it)}" ${checks[it] ? 'checked' : ''}><span>${esc(it)}</span></label>`).join('')}</section>`).join('')}
+        </div><button class="reset" data-gclear>Clear all ticks</button>`;
       return;
     }
-    if (e.target.closest('[data-action="clear-checks"]')) {
-      $main.querySelectorAll('input[type=checkbox][data-key]').forEach((cb) => { cb.checked = false; store('cb:' + cb.dataset.key, null); });
+    el.tabs.hidden = false;
+    if (guideTab >= g.tabs.length) guideTab = 0;
+    renderTabs(g.tabs.map((t, i) => ({ id: String(i), label: esc(t.title) })), String(guideTab));
+    el.panel.innerHTML = `<div class="prose">${g.tabs[guideTab].html}</div>`;
+  }
+
+  // ---- main render ----
+  function render(opts = {}) {
+    renderNav();
+    if (view.startsWith('g:')) {
+      el.app.style.setProperty('--accent', '#6d5a4a');
+      el.app.style.setProperty('--accent-ink', '#fff');
+      el.app.classList.add('is-guide');
+      renderGuide(guide(view.slice(2)) || GUIDES[0]);
+      if (!opts.keepScroll) el.panel.scrollTop = 0;
+      return;
+    }
+    el.app.classList.remove('is-guide');
+    const r = recipe(view) || RECIPES[0];
+    const s = selection(r);
+    const c = compute(r, s);
+    el.app.style.setProperty('--accent', r.color);
+    el.app.style.setProperty('--accent-ink', r.ink);
+    if (!opts.keepHero) renderHero(r);
+    updateHero(c);
+    renderBuild(r, s);
+    el.tabs.hidden = false;
+    renderTabs([
+      { id: 'steps', label: `Steps <span class="cnt">${c.steps.length}</span>` },
+      { id: 'safety', label: `Safety${c.bean ? ' <span class="dot"></span>' : ''}` },
+      { id: 'macros', label: 'Macros' },
+    ], tab);
+    const top = el.panel.scrollTop;
+    el.panel.innerHTML = tab === 'safety' ? panelSafety(r, c) : tab === 'macros' ? panelMacros(r, s, c) : panelSteps(r, c);
+    el.panel.scrollTop = opts.keepScroll ? top : 0;
+    if (!opts.keepScroll) el.panel.classList.remove('enter'), void el.panel.offsetWidth, el.panel.classList.add('enter');
+  }
+
+  function go(v) {
+    if (v === view) return;
+    view = v; done.clear(); guideTab = 0;
+    store.set('lc.view', view);
+    history.replaceState(null, '', '#/' + view.replace('g:', 'guide/'));
+    render();
+  }
+
+  // ---- bottom sheet for a swap slot ----
+  function openSheet(key) {
+    const r = recipe(view), s = selection(r), slot = r.slots.find((x) => x.key === key);
+    const curTot = totalsOf(r, s);
+    el.sheet.innerHTML = `
+      <div class="sheet-in">
+        <header><span class="em">${slot.emoji}</span><h2>Choose ${esc(slot.label.toLowerCase())}</h2><button class="x" data-close aria-label="Close">✕</button></header>
+        <div class="opts">${slot.options.map((o, i) => {
+          const trial = { slots: { ...s.slots, [key]: o.id }, add: s.add };
+          const t = totalsOf(r, trial), d = t.map((v, k) => v - curTot[k]);
+          const cur = o.id === s.slots[key];
+          const delta = cur ? '<span class="cur">Selected</span>'
+            : `<span>${signed(d[0])} kcal</span><span class="p">${signed(d[1], 'g')} protein</span><span class="fib">${signed(d[4], 'g')} fiber</span>`;
+          return `<button class="opt${cur ? ' on' : ''}" data-pick="${o.id}">
+            <span class="oh"><b>${esc(o.label)}</b>${i === 0 ? '<span class="tag">base</span>' : ''}${o.bean ? '<span class="tag bean">boil first</span>' : ''}${o.kidney ? '<span class="tag danger">toxic raw</span>' : ''}${o.soy ? '<span class="tag">bite test</span>' : ''}</span>
+            ${o.amt ? `<span class="amt">${esc(o.amt)}</span>` : ''}
+            ${o.note ? `<span class="note">${esc(o.note)}</span>` : ''}
+            <span class="d">${delta}</span></button>`;
+        }).join('')}</div>
+      </div>`;
+    el.sheet.dataset.slot = key;
+    if (typeof el.sheet.showModal === 'function') el.sheet.showModal(); else el.sheet.setAttribute('open', '');
+  }
+  const closeSheet = () => { if (el.sheet.open) el.sheet.close ? el.sheet.close() : el.sheet.removeAttribute('open'); };
+
+  // ---- events ----
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('button, li[data-step]');
+    if (!t) return;
+    if (t.dataset.view) { closeSheet(); go(t.dataset.view); return; }
+    if (t.dataset.tab != null) {
+      if (view.startsWith('g:')) { guideTab = +t.dataset.tab; render(); }
+      else { tab = t.dataset.tab; store.set('lc.tab', tab); render({ keepHero: true }); }
+      return;
+    }
+    if (t.dataset.slot) { openSheet(t.dataset.slot); return; }
+    if (t.dataset.close != null) { closeSheet(); return; }
+    if (t.dataset.pick) {
+      const r = recipe(view), s = selection(r);
+      s.slots[el.sheet.dataset.slot] = t.dataset.pick;
+      save(); done.clear(); closeSheet();
+      render({ keepHero: true, keepScroll: true });
+      pop(`[data-slot="${el.sheet.dataset.slot}"]`);
+      return;
+    }
+    if (t.dataset.add) {
+      const r = recipe(view), s = selection(r);
+      s.add[t.dataset.add] = !s.add[t.dataset.add];
+      save(); done.clear();
+      render({ keepHero: true, keepScroll: true });
+      pop(`[data-add="${t.dataset.add}"]`);
+      return;
+    }
+    if (t.dataset.reset != null) {
+      const r = recipe(view); sels[r.id] = defaults(r); save(); done.clear();
+      render({ keepHero: true, keepScroll: true });
+      return;
+    }
+    if (t.dataset.gclear != null) { store.set('lc.grocery', {}); render({ keepScroll: true }); return; }
+    if (t.dataset.step != null) {
+      const i = +t.dataset.step;
+      done.has(i) ? done.delete(i) : done.add(i);
+      t.classList.toggle('done');
     }
   });
+  const pop = (sel) => { const n = $(sel, el.build); if (n) { n.classList.add('pop'); } };
+
+  document.addEventListener('toggle', (e) => { if (e.target.classList && e.target.classList.contains('needbox')) needOpen = e.target.open; }, true);
 
   document.addEventListener('change', (e) => {
-    const cb = e.target.closest('input[type=checkbox][data-key]');
-    if (cb) store('cb:' + cb.dataset.key, cb.checked ? '1' : null);
+    const cb = e.target.closest('input[data-g]');
+    if (!cb) return;
+    const checks = store.get('lc.grocery', {});
+    checks[cb.dataset.g] = cb.checked;
+    store.set('lc.grocery', checks);
   });
 
-  // Arrow keys switch tabs on desktop.
-  document.addEventListener('keydown', (e) => {
-    if (!e.target.closest || !e.target.closest('.tabs')) return;
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const tabs = [...$main.querySelectorAll('.tab')];
-    const cur = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
-    const next = (cur + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-    const r = parseHash();
-    if (r) { go(r[0], next); requestAnimationFrame(() => $main.querySelectorAll('.tab')[next]?.focus()); }
-  });
+  el.sheet.addEventListener('click', (e) => { if (e.target === el.sheet) closeSheet(); });
 
-  // ---------------- storage (per-device conveniences only) ----------------
-  function store(k, v) {
-    try { v === null ? localStorage.removeItem('lc:' + k) : localStorage.setItem('lc:' + k, v); } catch (_) { /* ignore */ }
+  // ---- routing ----
+  function fromHash() {
+    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    if (!h) return;
+    if (h.startsWith('guide/') && guide(h.slice(6))) view = 'g:' + h.slice(6);
+    else if (recipe(h)) view = h;
   }
-  function read(k) {
-    try { return localStorage.getItem('lc:' + k); } catch (_) { return null; }
-  }
-  function restoreChecks() {
-    $main.querySelectorAll('input[type=checkbox][data-key]').forEach((cb) => { cb.checked = read('cb:' + cb.dataset.key) === '1'; });
-  }
+  window.addEventListener('hashchange', () => { fromHash(); done.clear(); render(); });
+  fromHash();
+  if (!view.startsWith('g:') && !recipe(view)) view = RECIPES[0].id;
+  if (view.startsWith('g:') && !guide(view.slice(2))) view = RECIPES[0].id;
+  if (!['steps', 'safety', 'macros'].includes(tab)) tab = 'steps';
+  render();
 
-  // ---------------- boot ----------------
-  async function boot() {
-    let text;
-    try {
-      const res = await fetch(MD_URL, { cache: 'no-cache' });
-      if (!res.ok) throw new Error(res.status);
-      text = await res.text();
-    } catch (err) {
-      $main.innerHTML = `<p class="error">Could not load the recipes (cook1.md). If you opened this file directly, serve the folder instead, for example: <code>python3 -m http.server</code> in the cooking folder, then open <code>http://localhost:8000/app/</code>.</p>`;
-      return;
-    }
-    DOC = structure(text);
-    VIEWS = buildViews(DOC);
-    SUMMARY = summaryRows(DOC);
-    renderNav(VIEWS);
-    const r = parseHash();
-    if (r) render(r[0], r[1]);
-    else {
-      const last = (read('last') || '').split('/');
-      go(last[0] && VIEWS.all.some((v) => v.id === last[0]) ? last[0] : 'overview', Number(last[1] || 0));
-    }
-  }
-
+  // ---- PWA ----
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
-  boot();
 })();
